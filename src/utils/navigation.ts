@@ -1,10 +1,12 @@
 import { isSafariBrowser, shouldUseDocumentScrollMode } from "../ui/browser";
 
-export type AppPage = "home" | "diner-bites" | "beverages" | "our-story";
+export type AppPage = "home" | "foods" | "beverages" | "our-story";
 
 export const pageFromSearch = (search: string): AppPage => {
   const page = new URLSearchParams(search).get("page");
-  return page === "diner-bites" || page === "beverages" || page === "our-story"
+  // Old shared links used ?page=diner-bites.
+  if (page === "diner-bites") return "foods";
+  return page === "foods" || page === "beverages" || page === "our-story"
     ? page
     : "home";
 };

@@ -36,7 +36,7 @@ for (const engine of [chromium, webkit]) {
     });
     await expect.poll(viewportBackground).toBe('');
     await expect.poll(canvas).toEqual({ root: white, body: white, scheme: 'light', theme: '#FFFFFF' });
-    for (const route of ['beverages', 'diner-bites']) {
+    for (const route of ['beverages', 'foods']) {
       await page.goto(`http://127.0.0.1:5173/?page=${route}`);
       await page.locator('main > section').first().waitFor();
       await page.evaluate(() => document.fonts.ready);

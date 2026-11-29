@@ -90,7 +90,7 @@ try {
 
     for (const width of [1920, 390]) {
       await page.setViewportSize({ width, height: 900 });
-      for (const route of ["", "?page=beverages", "?page=diner-bites"]) {
+      for (const route of ["", "?page=beverages", "?page=foods"]) {
         await page.goto(`${baseUrl}/${route}`);
         const bar = page.locator(".menu-sticky");
         await expect(bar).not.toHaveClass(/is-stuck/);
@@ -123,7 +123,7 @@ try {
     await expect(page.getByRole("button", { name: /^All drinks/ })).toBeFocused();
     await page.locator(".header-nav a[href*='page=beverages']").click();
     await expect(page.locator(".bev-item-card").first()).toBeVisible();
-    await page.locator(".header-nav a[href*='page=diner-bites']").click();
+    await page.locator(".header-nav a[href*='page=foods']").click();
     await expect(page.locator(".food-page-item").first()).toBeVisible();
     await page.locator(".header-nav a[href$='#menu']").click();
     await expect(page.locator("#menu")).toBeInViewport();

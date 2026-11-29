@@ -79,7 +79,7 @@ export const BagModalDebugOverlay = import.meta.env.DEV ? function BagModalDebug
 } : () => null;
 
 // DEBUG-TEMP: Read-only page geometry for comparing menu content under Safari chrome.
-export const MenuPageDebugOverlay = import.meta.env.DEV ? function MenuPageDebugOverlay({ page }: { page: "diner-bites" | "beverages" }) {
+export const MenuPageDebugOverlay = import.meta.env.DEV ? function MenuPageDebugOverlay({ page }: { page: "foods" | "beverages" }) {
   const [snapshot, setSnapshot] = useState("");
 
   useEffect(() => {

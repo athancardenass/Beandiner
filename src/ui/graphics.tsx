@@ -79,10 +79,12 @@ export function Logo({
           height="42"
         />
       </div>
-      <div className="logo-brand-copy">
-        <span className="logo-title">bean diner</span>
-        {!footer && <small className="logo-location">BAYAMBANG</small>}
-      </div>
+      {!footer && (
+        <div className="logo-brand-copy">
+          <span className="logo-title">bean diner</span>
+          <small className="logo-location">BAYAMBANG</small>
+        </div>
+      )}
     </a>
   );
 }

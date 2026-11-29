@@ -82,7 +82,7 @@ await settle();
 await page.screenshot({ path: `${out}/4-details.png` });
 
 // Catalog cards
-await page.goto(`${base}/?page=diner-bites`);
+await page.goto(`${base}/?page=foods`);
 await page.waitForTimeout(1500);
 await page.evaluate(() => {
   document.documentElement.style.scrollBehavior = 'auto';
@@ -99,7 +99,7 @@ const thumbs = await page.evaluate(() => {
   const img = (name) => card(name)?.querySelector('.menu-item-thumb');
   return { plain: !!img('Plain'), biscoff: !!img('Biscoff Caramel') && img('Biscoff Caramel').naturalWidth > 0 };
 });
-await page.screenshot({ path: `${out}/5-diner-bites.png` });
+await page.screenshot({ path: `${out}/5-foods.png` });
 await browser.close();
 
 const report = { browserFamily, modal, bag, thumbs };
