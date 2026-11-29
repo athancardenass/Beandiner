@@ -10,7 +10,7 @@ try {
 
   for (const [route, menuSelector] of [
     ['?page=beverages', '.bev-page-menu'],
-    ['?page=diner-bites', '.food-page-menu'],
+    ['?page=foods', '.food-page-menu'],
   ]) {
     await page.goto(`http://127.0.0.1:5173/${route}`);
     await page.waitForSelector(menuSelector);

@@ -172,8 +172,8 @@ export default function DinerBitesPage({
                 setQuery(value);
                 revealSearchResults(listRef.current);
               }}
-              label="Search diner bites"
-              placeholder="Search all diner bites..."
+              label="Search foods"
+              placeholder="Search all foods..."
             />
           )}
           <CategoryTabs

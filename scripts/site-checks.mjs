@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
 const base = (typeof process !== 'undefined' && process.env.SITE_URL) || 'http://127.0.0.1:5173';
-const routes = ['', '?page=beverages', '?page=diner-bites', '?page=our-story'];
+const routes = ['', '?page=beverages', '?page=foods', '?page=our-story'];
 const heading = async (page) => page.locator('h1').innerText({});
 const overflow = async (page) => page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
 
@@ -190,7 +190,7 @@ export async function checkFooter({ page, goto, setViewport }) {
 }
 
 export async function checkBackground({ page, goto, setViewport }) {
-  for (const route of ['', '?page=our-story', '?page=beverages', '?page=diner-bites']) {
+  for (const route of ['', '?page=our-story', '?page=beverages', '?page=foods']) {
     await setViewport({ width: 390, height: 844 });
     await goto(`${base}/${route}`);
     await heading(page);

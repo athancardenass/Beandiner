@@ -1856,22 +1856,6 @@ main {
   display: block;
   margin-bottom: 6px;
 }
-.footer-credentials {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--sans, "DM Sans", sans-serif);
-  font-size: 13px;
-  font-weight: 500;
-  color: rgba(255, 240, 214, 0.75);
-  margin-top: 6px;
-  letter-spacing: 0.2px;
-}
-.footer-credentials .dot {
-  color: var(--pine-wood, #D49E77);
-  font-weight: 700;
-}
 .footer-heading {
   font-family: var(--sans, "DM Sans", sans-serif);
   font-size: 12px;
@@ -2129,9 +2113,6 @@ main {
   }
   .footer-tagline {
     font-size: 13px;
-  }
-  .footer-credentials {
-    font-size: 12px;
   }
   .footer-artisanal .footer-bottom-bar {
     flex-direction: column;
@@ -10669,6 +10650,101 @@ body:has(dialog.modal.is-closing) [data-status-bar-dim] {
   .footer-brand-col,
   .footer-info-col {
     grid-column: auto;
+  }
+}
+
+/* Footer brand: large logo seal, centered against the visit card. */
+.footer-brand-col {
+  align-items: center;
+  justify-content: center;
+}
+.footer-artisanal .footer-logo .logo-badge-frame {
+  width: 210px;
+  height: 210px;
+  border-width: 2px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.footer-artisanal .footer-logo .logo-badge-img {
+  width: 174px;
+  height: 174px;
+}
+@media (max-width: 640px) {
+  .footer-artisanal .footer-logo .logo-badge-frame {
+    width: 160px;
+    height: 160px;
+  }
+  .footer-artisanal .footer-logo .logo-badge-img {
+    width: 132px;
+    height: 132px;
+  }
+}
+
+/* Desktop footer: small seal beside one wide card with address, hours and phone side by side. */
+@media (min-width: 1081px) {
+  .footer-inner {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 40px;
+  }
+  /* Offset by the VISIT OUR TABLE label so the seal centers on the card itself. */
+  .footer-brand-col {
+    padding-top: 34px;
+  }
+  .footer-artisanal .footer-logo .logo-badge-frame {
+    width: 128px;
+    height: 128px;
+  }
+  .footer-artisanal .footer-logo .logo-badge-img {
+    width: 106px;
+    height: 106px;
+  }
+  .footer-info-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "addr hours phone"
+      "dir hours phone";
+    align-items: center;
+    column-gap: 28px;
+    row-gap: 10px;
+    padding: 24px 28px;
+  }
+  .footer-info-card .info-row:nth-child(1) { grid-area: addr; align-self: end; }
+  .footer-info-card .info-row:nth-child(2) { grid-area: hours; }
+  .footer-info-card .info-row:nth-child(3) { grid-area: phone; }
+  .footer-info-card .info-row:not(:first-child) p {
+    white-space: nowrap;
+  }
+  /* Pills sit under the address text: 34px icon badge + 14px row gap. */
+  .footer-info-card .footer-directions {
+    grid-area: dir;
+    align-self: start;
+    justify-content: flex-start;
+    gap: 8px;
+    margin: 0 0 0 48px;
+  }
+  .footer-info-card .footer-directions .footer-map-btn,
+  .footer-info-card .footer-directions .btn-maps-primary,
+  .footer-info-card .footer-directions .btn-waze-secondary {
+    flex: 0 0 auto;
+    min-height: 0;
+    height: 34px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: transparent;
+    border: 1px solid rgba(52, 59, 50, 0.4);
+    color: #343b32;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .footer-info-card .footer-directions .footer-map-btn:hover {
+    background: transparent;
+    border-color: #8c6546;
+    color: #8c6546;
+  }
+  .footer-info-card .footer-directions .footer-map-btn:focus-visible {
+    outline: 2px solid #8c6546;
+    outline-offset: 2px;
   }
 }
 

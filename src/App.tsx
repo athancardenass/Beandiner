@@ -64,8 +64,8 @@ const PAGE_METADATA: Record<AppPage, { title: string; description: string }> = {
     title: "Bean Diner | Good Food. Great Coffee. Warm Vibes.",
     description: "Bean Diner in Bayambang, Pangasinan. Founded by a US-trained Chef & Middle East-skilled Barista. Comfort food, Oatside creations, Benguet highland coffee, and warm community vibes.",
   },
-  "diner-bites": {
-    title: "Diner Bites & Comfort Plates | Bean Diner",
+  "foods": {
+    title: "Foods & Comfort Plates | Bean Diner",
     description: "Crispy chicken wings, loaded nachos, rice plates, pasta, sandwiches, and warm croffles at Bean Diner in Bayambang, Pangasinan.",
   },
   beverages: {
@@ -373,12 +373,12 @@ function observeReveals() {
 function App() {
   const [currentPage, setCurrentPage] = useState<AppPage>(() => pageFromSearch(window.location.search));
   const docScrollMode = isDocumentScrollModeEnabled();
-  const isFoodPage = currentPage === "diner-bites";
+  const isFoodPage = currentPage === "foods";
   const isBeveragesPage = currentPage === "beverages";
   const isStoryPage = currentPage === "our-story";
   useStickyHeaderOffset(!isFoodPage && !isBeveragesPage);
   const navigationFrame = useRef(0);
-  const foodHref = pageHref("diner-bites");
+  const foodHref = pageHref("foods");
   const beveragesHref = pageHref("beverages");
   const storyHref = pageHref("our-story");
   const signatureHref = pageHref("beverages", "drink-menu-products");
@@ -617,7 +617,7 @@ function App() {
   }, [currentPage]);
   useEffect(() => {
     const page = isFoodPage
-      ? "diner-bites"
+      ? "foods"
       : isBeveragesPage
       ? "beverages"
       : isStoryPage
@@ -957,7 +957,7 @@ function App() {
     setCheckoutErrors({});
   };
   const scrollToMenu = () => {
-    navigateToUrl(new URL(pageHref(isFoodPage ? "diner-bites" : "beverages", isFoodPage ? "food-menu" : "drinks-menu")));
+    navigateToUrl(new URL(pageHref(isFoodPage ? "foods" : "beverages", isFoodPage ? "food-menu" : "drinks-menu")));
   };
   // ↓ PRODUCT FILTER: Top 6, Best seller
   const isFeaturedBestSeller = (product: Product) =>
@@ -974,7 +974,7 @@ function App() {
         Beverages
       </a>
       <a href={foodHref} onClick={handlePageLink} aria-current={isFoodPage ? "page" : undefined}>
-        Diner bites
+        Foods
       </a>
     </nav>
   );
@@ -1076,7 +1076,7 @@ function App() {
             className="nav-item"
             aria-current={isFoodPage ? "page" : undefined}
           >
-            <span className="nav-label">Diner bites</span>
+            <span className="nav-label">Foods</span>
           </a>
           <a href={bestSellersHref} onClick={handlePageLink} className="nav-item">
             <span className="nav-label">Best sellers</span>
@@ -1162,9 +1162,9 @@ function App() {
           </video>
           <div className="video-hero-content">
             <h1 id="video-hero-title">
-              Good Coffee,
+              Welcome to
               <br />
-              Good Days.
+              Bean Diner
             </h1>
             <p>
               Every day deserves a good cup of coffee. At Bean Diner, we make every sip worth enjoying.
@@ -1179,7 +1179,7 @@ function App() {
               </a>
               <a className="menu-board-link" href={foodHref} onClick={handlePageLink}>
                 <span className="menu-board-text">
-                  <strong>Diner bites</strong>
+                  <strong>Foods</strong>
                   <small>{dinerBites.length} dishes</small>
                 </span>
                 <Icon name="arrow" />
@@ -1319,7 +1319,7 @@ function App() {
               <a
                 key={cat.id}
                 className="home-bites-tile"
-                href={pageHref("diner-bites", `cat-${cat.id}`)}
+                href={pageHref("foods", `cat-${cat.id}`)}
                 onClick={handlePageLink}
               >
                 <img src={cat.categoryImage} alt="" loading="lazy" width="600" height="450" />
@@ -1344,7 +1344,7 @@ function App() {
         )}
       </main>
       {import.meta.env.DEV && new URLSearchParams(window.location.search).get("debug") === "1" && !bagOpen && (isFoodPage || isBeveragesPage) && (
-        <MenuPageDebugOverlay page={isFoodPage ? "diner-bites" : "beverages"} />
+        <MenuPageDebugOverlay page={isFoodPage ? "foods" : "beverages"} />
       )}
       {/* ↓ FOOTER: Elevated artisanal diner footer */}
       {!isFoodPage && !isBeveragesPage && !isStoryPage && (
@@ -1352,21 +1352,6 @@ function App() {
         <div className="footer-inner">
           <div className="footer-brand-col">
             <Logo footer href={homeHref("home")} onClick={handlePageLink} />
-            <p className="footer-tagline">
-              <span className="handwritten">
-                where food heals, coffee understands.
-              </span>
-              <br />
-              Founded in Bayambang, Pangasinan by a US-trained culinary Chef and
-              a Middle East specialty coffee Barista.
-            </p>
-            <div className="footer-credentials">
-              <span>US Culinary Kitchens</span>
-              <span className="dot" aria-hidden="true">·</span>
-              <span>Middle East Barista</span>
-              <span className="dot" aria-hidden="true">·</span>
-              <span>Benguet 100% Arabica</span>
-            </div>
           </div>
           <div className="footer-info-col">
             <span className="footer-heading">VISIT OUR TABLE</span>
@@ -1444,9 +1429,6 @@ function App() {
               Handcrafted with care for Pangasinan students &amp; coffee lovers.
             </span>
           </div>
-          <span className="footer-closing handwritten">
-            Tara, kain at kape tayo.
-          </span>
           <div className="footer-bottom-right">
             <nav className="footer-social-links" aria-label="Bean Diner social channels">
               <a href={FACEBOOK_PAGE_URL} target="_blank" rel="noopener noreferrer" aria-label="Bean Diner on Facebook" className="social-btn">
@@ -1474,8 +1456,7 @@ function App() {
               Back to top <Icon name="arrow" size={17} />
             </a>
           </div>
-        </div>
-      </footer>
+        </div>      </footer>
       )}
       {/* ↓ TOAST: Add-to-bag confirmation with Undo */}
       {toast && (
@@ -2225,7 +2206,7 @@ function App() {
               },
               {
                 num: "02",
-                label: "Diner bites",
+                label: "Foods",
                 sub: "Croffles, rice plates, pasta & sandwiches",
                 href: foodHref,
               },
@@ -2274,7 +2255,6 @@ function App() {
             ))}
           </nav>
           <div className="mobile-nav-footer">
-            <span className="handwritten">Tara, kain at kape tayo.</span>
             <small>Gen. Antonio Luna St., Bayambang · Open daily</small>
           </div>
         </Modal>

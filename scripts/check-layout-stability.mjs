@@ -5,7 +5,7 @@ import { runBrowserCheck } from './site-checks.mjs';
 async function checkLayoutStability({ page, goto, setViewport }) {
   for (const width of [390, 768, 1024, 390]) {
     await setViewport({ width, height: 844 });
-    for (const route of ['', '?page=beverages', '?page=diner-bites', '?page=our-story']) {
+    for (const route of ['', '?page=beverages', '?page=foods', '?page=our-story']) {
       await goto(`http://127.0.0.1:5173/${route}`);
       await page.locator('h1').waitFor();
       await page.evaluate(() => document.fonts.ready);
