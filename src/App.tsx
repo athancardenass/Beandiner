@@ -2222,7 +2222,7 @@ function App() {
               {
                 num: "04",
                 label: "Our story",
-                sub: "US Chef & Middle East Barista roots",
+                sub: "Two former OFWs",
                 href: storyHref,
               },
               {

@@ -9457,6 +9457,16 @@ body:has(.floating-bag-bubble) .footer-artisanal {
 .bev-page-cross h2 em,
 .our-story-page .brand-copy h1 em,
 .our-story-page .brand-signature { color: var(--accent-on-light); }
+/* Our Story: client line as a small eyebrow above the short headline. */
+.our-story-page .our-story-eyebrow {
+  display: block;
+  margin-bottom: 18px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: var(--accent-on-light);
+}
 #drinks-menu,
 #drink-menu-products { scroll-margin-top: var(--header-h, 0px); }
 .signature-menu-section .product-grid {

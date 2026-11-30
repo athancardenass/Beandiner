@@ -18,14 +18,11 @@ export default function OurStoryPage({ menuHref, onPageLink, mapsUrl }: OurStory
           width="1000"
           height="750"
         />
-        <span className="photo-note handwritten">
-          Good coffee tastes better when it’s shared. Tara, kape tayo sa Bean Diner.
-        </span>
       </div>
       <div className="brand-copy reveal">
         <h1 id="our-story-title">
-          More than coffee and food
-          <br />made with <em>passion.</em>
+          <span className="eyebrow our-story-eyebrow">More than coffee and food</span>
+          Made with <em>passion.</em>
         </h1>
         <p>
           Bean Diner is the inspiring collaboration of two former OFWs — a
@@ -36,7 +33,6 @@ export default function OurStoryPage({ menuHref, onPageLink, mapsUrl }: OurStory
           care, blending global flavors with local warmth, so everyone can
           enjoy exceptional taste without breaking the budget.
         </p>
-        <span className="brand-signature handwritten">Tara, kain at kape tayo.</span>
         <div className="story-next">
           <a className="button" href={menuHref} onClick={onPageLink}>
             See the menu <Icon name="arrow" />
