@@ -9456,7 +9456,11 @@ body:has(.floating-bag-bubble) .footer-artisanal {
 .bev-page-cross .eyebrow,
 .bev-page-cross h2 em,
 .our-story-page .brand-copy h1 em,
-.our-story-page .brand-signature { color: var(--accent-on-light); }#drinks-menu,
+.our-story-page .brand-signature { color: var(--accent-on-light); }
+/* Our Story heading: two fixed lines sized to the column so no line wraps mid-phrase. */
+.our-story-page .brand-copy { container-type: inline-size; }
+.our-story-page .brand-copy h1 { font-size: min(8.7cqi, 64px); letter-spacing: -1px; }
+.our-story-page .our-story-line { display: block; white-space: nowrap; }#drinks-menu,
 #drink-menu-products { scroll-margin-top: var(--header-h, 0px); }
 .signature-menu-section .product-grid {
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
