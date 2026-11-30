@@ -24,20 +24,17 @@ export default function OurStoryPage({ menuHref, onPageLink, mapsUrl }: OurStory
       </div>
       <div className="brand-copy reveal">
         <h1 id="our-story-title">
-          Not just coffee.
-          <br />A true <em>diner home.</em>
+          More than coffee and food
+          <br />made with <em>passion.</em>
         </h1>
         <p>
-          Bean Diner was founded by a Chef trained in the culinary kitchens
-          of the US and a Barista skilled in the specialty coffee culture of
-          the Middle East.
-        </p>
-        <p>
-          Right here on Gen. Antonio Luna Street in Bayambang, we bring
-          together honest comfort food—from our ₱99 student-budget honey
-          butter wings to loaded Mexican nachos—with specialty third-wave
-          coffee brewed from Benguet highland farms and creamy Oatside oat
-          milk.
+          Bean Diner is the inspiring collaboration of two former OFWs — a
+          skilled chef and a passionate barista — who have brought their
+          international experience home. United by their love for their
+          crafts, they serve world-class quality food and beverages at prices
+          that stay friendly to the community. Every dish and cup is made with
+          care, blending global flavors with local warmth, so everyone can
+          enjoy exceptional taste without breaking the budget.
         </p>
         <span className="brand-signature handwritten">Tara, kain at kape tayo.</span>
         <div className="story-next">
@@ -46,7 +43,8 @@ export default function OurStoryPage({ menuHref, onPageLink, mapsUrl }: OurStory
           </a>
           <a className="story-next-visit" href={mapsUrl} target="_blank" rel="noopener noreferrer">
             <strong>Visit us on Gen. Antonio Luna St.</strong>
-            <span>Open daily, 10:00 AM to 9:00 PM</span>
+            <span>Weekdays 9:00 AM to 11:00 PM</span>
+            <span>Weekends 11:00 AM to 11:00 PM</span>
           </a>
         </div>
       </div>

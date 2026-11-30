@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
+  getOpeningTimeInput,
   getStoreStatus,
   isPendingOrder,
   readPendingOrder,
@@ -44,34 +45,68 @@ test('document-scroll order flow defaults on touch Safari with explicit comparis
   assert.equal(shouldUseDocumentScrollMode('?docscroll=0', true, true), false);
 });
 
-const at = (time) => new Date(`2026-10-19T${time}:00+08:00`);
+// Mon 2026-10-19 is a weekday; Sat 2026-10-24 and Sun 2026-10-25 are weekend days.
+const at = (time, day = '2026-10-19') => new Date(`${day}T${time}:00+08:00`);
+const saturday = (time) => at(time, '2026-10-24');
+const sunday = (time) => at(time, '2026-10-25');
 
-test('store status uses Manila time, including opening and closing boundaries', () => {
-  assert.equal(getStoreStatus(at('09:59')).isOpen, false);
-  assert.equal(getStoreStatus(at('10:00')).isOpen, true);
-  assert.equal(getStoreStatus(at('20:59')).isOpen, true);
-  assert.equal(getStoreStatus(at('21:00')).isOpen, false);
+test('weekday hours are 9:00 AM to 11:00 PM in Manila time', () => {
+  assert.equal(getStoreStatus(at('08:59')).isOpen, false);
+  assert.equal(getStoreStatus(at('09:00')).isOpen, true);
+  assert.equal(getStoreStatus(at('22:59')).isOpen, true);
+  assert.equal(getStoreStatus(at('23:00')).isOpen, false);
+});
+
+test('weekend hours are 11:00 AM to 11:00 PM in Manila time', () => {
+  for (const day of [saturday, sunday]) {
+    assert.equal(getStoreStatus(day('09:00')).isOpen, false);
+    assert.equal(getStoreStatus(day('10:00')).isOpen, false);
+    assert.equal(getStoreStatus(day('10:59')).isOpen, false);
+    assert.equal(getStoreStatus(day('11:00')).isOpen, true);
+    assert.equal(getStoreStatus(day('22:59')).isOpen, true);
+    assert.equal(getStoreStatus(day('23:00')).isOpen, false);
+  }
+});
+
+test('store status text names the correct closing and next opening time', () => {
+  assert.equal(getStoreStatus(at('12:00')).text, 'Open Now · Closes 11:00 PM');
+  assert.equal(getStoreStatus(at('08:00')).text, 'Closed Now · Opens 9:00 AM');
+  assert.equal(getStoreStatus(saturday('10:00')).text, 'Closed Now · Opens 11:00 AM');
+  assert.equal(getStoreStatus(at('23:30')).text, 'Closed Now · Opens 9:00 AM', 'Monday night -> Tuesday');
+  assert.equal(getStoreStatus(at('23:30', '2026-10-23')).text, 'Closed Now · Opens 11:00 AM', 'Friday night -> Saturday');
+  assert.equal(getStoreStatus(sunday('23:30')).text, 'Closed Now · Opens 9:00 AM', 'Sunday night -> Monday');
+  assert.equal(getStoreStatus(saturday('23:30')).text, 'Closed Now · Opens 11:00 AM', 'Saturday night -> Sunday');
+});
+
+test('opening time input value follows the Manila weekday', () => {
+  assert.equal(getOpeningTimeInput(at('12:00')), '09:00');
+  assert.equal(getOpeningTimeInput(saturday('12:00')), '11:00');
+  assert.equal(getOpeningTimeInput(sunday('12:00')), '11:00');
 });
 
 test('ASAP is unavailable while closed and available while open', () => {
-  assert.ok(validateOrderTiming('ASAP (~15-20 mins)', '', at('09:00')));
+  assert.ok(validateOrderTiming('ASAP (~15-20 mins)', '', at('08:59')));
+  assert.equal(validateOrderTiming('ASAP (~15-20 mins)', '', at('09:00')), null);
   assert.equal(validateOrderTiming('ASAP (~15-20 mins)', '', at('12:00')), null);
-  assert.ok(validateOrderTiming('ASAP (~15-20 mins)', '', at('21:00')));
+  assert.ok(validateOrderTiming('ASAP (~15-20 mins)', '', at('23:00')));
+  assert.ok(validateOrderTiming('ASAP (~15-20 mins)', '', saturday('10:00')), 'weekend 10:00 is still closed');
+  assert.equal(validateOrderTiming('ASAP (~15-20 mins)', '', saturday('11:00')), null);
 });
 
 test('relative timings cannot run into closing time', () => {
-  assert.equal(validateOrderTiming('ASAP (~15-20 mins)', '', at('20:39')), null);
-  assert.ok(validateOrderTiming('ASAP (~15-20 mins)', '', at('20:40')));
-  assert.equal(validateOrderTiming('In 30 mins', '', at('20:29')), null);
-  assert.ok(validateOrderTiming('In 30 mins', '', at('20:30')));
-  assert.equal(validateOrderTiming('In 1 hour', '', at('19:59')), null);
-  assert.ok(validateOrderTiming('In 1 hour', '', at('20:00')));
-  assert.ok(validateOrderTiming('In 30 mins', '', at('09:00')));
+  assert.equal(validateOrderTiming('ASAP (~15-20 mins)', '', at('22:39')), null);
+  assert.ok(validateOrderTiming('ASAP (~15-20 mins)', '', at('22:40')));
+  assert.ok(validateOrderTiming('ASAP (~15-20 mins)', '', at('22:50')));
+  assert.equal(validateOrderTiming('In 30 mins', '', at('22:29')), null);
+  assert.ok(validateOrderTiming('In 30 mins', '', at('22:30')));
+  assert.equal(validateOrderTiming('In 1 hour', '', at('21:59')), null);
+  assert.ok(validateOrderTiming('In 1 hour', '', at('22:00')));
+  assert.ok(validateOrderTiming('In 30 mins', '', at('08:00')));
 });
 
 test('custom timing accepts client placeholder formats and 24-hour times', () => {
   for (const time of ['2:45 PM', '5:30 PM', '14:45', '2 pm', ' 10:00 AM ']) {
-    assert.equal(validateOrderTiming('Custom time', time, at('09:00')), null, time);
+    assert.equal(validateOrderTiming('Custom time', time, at('08:00')), null, time);
   }
 });
 
@@ -82,16 +117,28 @@ test('custom timing rejects empty, impossible, and unparseable input', () => {
 });
 
 test('custom timing rejects times outside the published hours', () => {
-  for (const time of ['9:59 AM', '9:00 PM', '23:30', '12 AM', '00:00']) {
-    assert.ok(validateOrderTiming('Custom time', time, at('09:00')), time);
+  for (const time of ['8:59 AM', '11:00 PM', '23:30', '12 AM', '00:00']) {
+    assert.ok(validateOrderTiming('Custom time', time, at('08:00')), time);
   }
+  assert.equal(validateOrderTiming('Custom time', '9:00 AM', at('08:00')), null);
+  assert.equal(validateOrderTiming('Custom time', '10:59 PM', at('08:00')), null);
+  assert.ok(validateOrderTiming('Custom time', '10:00 AM', saturday('08:00')), 'weekend opens at 11:00 AM');
+  assert.equal(validateOrderTiming('Custom time', '11:00 AM', saturday('08:00')), null);
+});
+
+test('timing messages quote the correct hours for the day', () => {
+  assert.equal(validateOrderTiming('Custom time', '8 AM', at('07:00')), 'Please choose a time from 9:00 AM to before 11:00 PM.');
+  assert.equal(validateOrderTiming('Custom time', '10 AM', saturday('07:00')), 'Please choose a time from 11:00 AM to before 11:00 PM.');
+  assert.equal(validateOrderTiming('ASAP (~15-20 mins)', '', at('22:50')), 'Please choose a time before 11:00 PM.');
+  assert.equal(validateOrderTiming('Custom time', '11 AM', at('23:30')), 'The diner is closed for today. Please return after 9:00 AM.');
+  assert.equal(validateOrderTiming('Custom time', '11 AM', at('23:30', '2026-10-23')), 'The diner is closed for today. Please return after 11:00 AM.');
 });
 
 test('custom timing must be later today and supports noon correctly', () => {
   assert.ok(validateOrderTiming('Custom time', '2:45 PM', at('14:45')));
   assert.ok(validateOrderTiming('Custom time', '2:45 PM', at('15:00')));
   assert.equal(validateOrderTiming('Custom time', '12 PM', at('11:00')), null);
-  assert.equal(validateOrderTiming('Custom time', '8:59 PM', at('20:58')), null);
+  assert.equal(validateOrderTiming('Custom time', '10:59 PM', at('22:58')), null);
   assert.ok(validateOrderTiming('Custom time', '10 AM', at('22:00')));
   assert.ok(validateOrderTiming('Unknown option', '', at('12:00')));
 });

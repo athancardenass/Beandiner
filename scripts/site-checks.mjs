@@ -93,7 +93,7 @@ export async function checkOrdering({ page, goto, setViewport }) {
   await page.getByText('Custom time', { exact: true }).click();
   await page.locator('#checkout-custom-time').fill('23:30');
   await page.getByRole('button', { name: 'Review order', exact: true }).click();
-  assert.match(await page.locator('#checkout-time-error').innerText({}), /10:00 AM.*9:00 PM/);
+  assert.match(await page.locator('#checkout-time-error').innerText({}), /(9|11):00 AM.*11:00 PM/);
   assert.equal(await page.getByText('Your order is ready to send.', { exact: true }).count(), 0);
   await page.locator('#order-name').fill('Karl Santos');
   assert.equal(await page.locator('#order-name-error').count(), 0);
