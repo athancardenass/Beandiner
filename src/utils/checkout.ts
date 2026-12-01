@@ -32,25 +32,34 @@ export function writePendingOrder(order: PendingOrder | null): boolean {
   }
 }
 
-function manilaMinutes(now: Date): number {
+function manilaParts(now: Date) {
   const parts = new Intl.DateTimeFormat("en-PH", {
-    timeZone: "Asia/Manila", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+    timeZone: "Asia/Manila", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
   }).formatToParts(now);
   const hour = Number(parts.find((part) => part.type === "hour")?.value ?? 0);
   const minute = Number(parts.find((part) => part.type === "minute")?.value ?? 0);
-  return hour * 60 + minute;
+  const weekday = parts.find((part) => part.type === "weekday")?.value;
+  return { minutes: hour * 60 + minute, weekend: weekday === "Sat" || weekday === "Sun" };
 }
 
-const opens = 10 * 60;
-const closes = 21 * 60;
+// Weekdays open 9:00 AM, weekends 11:00 AM; closing is 11:00 PM every day.
+const closes = 23 * 60;
+const openHour = (weekend: boolean) => (weekend ? 11 : 9);
+const openLabel = (weekend: boolean) => `${openHour(weekend)}:00 AM`;
+// Manila has no DST, so +24h is always the next calendar day.
+const tomorrowIsWeekend = (now: Date) => manilaParts(new Date(now.getTime() + 24 * 60 * 60 * 1000)).weekend;
+
+/** Today's opening time (Manila) as an HH:mm value for time inputs. */
+export function getOpeningTimeInput(now = new Date()): string {
+  return `${String(openHour(manilaParts(now).weekend)).padStart(2, "0")}:00`;
+}
 
 export function getStoreStatus(now = new Date()) {
-  const minute = manilaMinutes(now);
-  const isOpen = minute >= opens && minute < closes;
-  return {
-    isOpen,
-    text: isOpen ? "Open Now · Closes 9:00 PM" : "Closed Now · Opens 10:00 AM",
-  };
+  const { minutes, weekend } = manilaParts(now);
+  const isOpen = minutes >= openHour(weekend) * 60 && minutes < closes;
+  if (isOpen) return { isOpen, text: "Open Now · Closes 11:00 PM" };
+  const nextWeekend = minutes >= closes ? tomorrowIsWeekend(now) : weekend;
+  return { isOpen, text: `Closed Now · Opens ${openLabel(nextWeekend)}` };
 }
 
 export const ASAP_TIMING_LABEL = "ASAP (~15-20 mins)";
@@ -63,7 +72,8 @@ export const ORDER_TIMING_OPTIONS = [
 ];
 
 export function validateOrderTiming(option: string, custom: string, now = new Date()): string | null {
-  const current = manilaMinutes(now);
+  const { minutes: current, weekend } = manilaParts(now);
+  const opens = openHour(weekend) * 60;
   if (option === CUSTOM_TIMING_LABEL) {
     if (!custom.trim()) return "Please specify your preferred time";
     const match = custom.trim().match(/^(\d{1,2})(?::([0-5]\d))?\s*(am|pm)?$/i);
@@ -76,9 +86,9 @@ export function validateOrderTiming(option: string, custom: string, now = new Da
     if (period) hour = hour % 12 + (period === "pm" ? 12 : 0);
     const requested = hour * 60 + Number(match[2] ?? 0);
     if (requested < opens || requested >= closes) {
-      return "Please choose a time from 10:00 AM to before 9:00 PM.";
+      return `Please choose a time from ${openLabel(weekend)} to before 11:00 PM.`;
     }
-    if (current >= closes) return "The diner is closed for today. Please return after 10:00 AM.";
+    if (current >= closes) return `The diner is closed for today. Please return after ${openLabel(tomorrowIsWeekend(now))}.`;
     if (requested <= current) return "Please choose a time later today.";
     return null;
   }
@@ -87,7 +97,7 @@ export function validateOrderTiming(option: string, custom: string, now = new Da
   if (current < opens || current >= closes) {
     return "The diner is closed. Please choose a custom time during opening hours.";
   }
-  if (current + offset >= closes) return "Please choose a time before 9:00 PM.";
+  if (current + offset >= closes) return "Please choose a time before 11:00 PM.";
   return null;
 }
 

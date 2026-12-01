@@ -426,8 +426,8 @@ for (const engine of [chromium, webkit]) {
     await page.locator('.timing-choice-row label').filter({ hasText: 'Custom time' }).click();
     await expect(page.getByRole('radio', { name: 'Custom time', exact: true })).toBeChecked();
     assert.equal(await page.locator('#checkout-custom-time').getAttribute('type'), 'time', 'Custom pickup time must use the native time picker instead of a text keyboard');
-    assert.equal(await page.locator('#checkout-custom-time').getAttribute('min'), '10:00');
-    assert.equal(await page.locator('#checkout-custom-time').getAttribute('max'), '20:59');
+    assert.equal(await page.locator('#checkout-custom-time').getAttribute('min'), /^(Sat|Sun)/.test(new Date().toLocaleDateString('en-US', { timeZone: 'Asia/Manila', weekday: 'short' })) ? '11:00' : '09:00');
+    assert.equal(await page.locator('#checkout-custom-time').getAttribute('max'), '22:59');
     await assertFieldDoesNotZoomOrResize(page.locator('#checkout-custom-time'), 'Custom pickup time');
     for (const selector of ['#order-name', '#order-phone', '#checkout-custom-time', '#order-note']) {
       assert.equal(await page.locator(selector).getAttribute('autocomplete'), 'off', `${selector} should opt out of browser autocomplete`);

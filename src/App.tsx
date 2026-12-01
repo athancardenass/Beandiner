@@ -26,6 +26,7 @@ import {
 import {
   ASAP_TIMING_LABEL,
   CUSTOM_TIMING_LABEL,
+  getOpeningTimeInput,
   getStoreStatus,
   isPendingOrder,
   ORDER_TIMING_OPTIONS,
@@ -1089,7 +1090,7 @@ function App() {
               <span className="nav-label">Our story</span>
             </a>
             <a href={homeHref("together")} onClick={handlePageLink} className="nav-item nav-together">
-              <span className="nav-label">Better together</span>
+              <span className="nav-label">Barista Choice</span>
             </a>
 
           </nav>
@@ -1378,7 +1379,9 @@ function App() {
                 <div>
                   <strong>Diner Hours</strong>
                   <p>
-                    Daily: 10:00 AM – 9:00 PM
+                    Weekdays: 9:00 AM – 11:00 PM
+                    <br />
+                    Weekends: 11:00 AM – 11:00 PM
                   </p>
                 </div>
               </div>
@@ -2043,8 +2046,8 @@ function App() {
                               type="time"
                               autoComplete="off"
                               className={showTimeError ? "input-error" : ""}
-                              min="10:00"
-                              max="20:59"
+                              min={getOpeningTimeInput()}
+                              max="22:59"
                               step="60"
                               value={checkoutCustomTime}
                               onChange={(e) => {
@@ -2219,12 +2222,12 @@ function App() {
               {
                 num: "04",
                 label: "Our story",
-                sub: "US Chef & Middle East Barista roots",
+                sub: "Two former OFWs",
                 href: storyHref,
               },
               {
                 num: "05",
-                label: "Better together",
+                label: "Barista Choice",
                 sub:
                   "Salted Caramel + Matcha for " +
                   money(coffeeDatePairPrice),
