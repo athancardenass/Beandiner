@@ -277,14 +277,6 @@ export function CategoryTabs({
       frame = requestAnimationFrame(() => {
         const bounds = container.getBoundingClientRect();
         const buttons = container.querySelectorAll<HTMLButtonElement>(CATEGORY_TAB_SELECTOR);
-        buttons.forEach((button) => {
-          const buttonBounds = button.getBoundingClientRect();
-          button.dataset.edgeClipped = String(
-            buttonBounds.left < bounds.left - CATEGORY_CLIP_TOLERANCE ||
-              buttonBounds.right > bounds.right + CATEGORY_CLIP_TOLERANCE,
-          );
-        });
-
         const firstButton = buttons[0];
         const startOffset = firstButton
           ? Math.max(
@@ -366,7 +358,11 @@ export function CategoryTabs({
   if (!scrollControls) return tabsRail;
 
   return (
-    <div className={`menu-tabs-scroll-frame${className ? ` ${className}-frame` : ""}`}>
+    <div
+      className={`menu-tabs-scroll-frame${className ? ` ${className}-frame` : ""}`}
+      data-scroll-left={scrollState.left}
+      data-scroll-right={scrollState.right}
+    >
       <button
         type="button"
         className="bev-category-scroll-control"
