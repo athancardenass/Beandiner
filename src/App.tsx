@@ -1263,9 +1263,7 @@ function App() {
               STUDENTS, FRIENDS &amp; COFFEE LOVERS
             </span>
             <h2>
-              Good things
-              <br />
-              come in <em>twos.</em>
+              Barista <em>Choice</em>
             </h2>
             <p>
               Study sessions, afternoon catchups, or cozy diner merienda on
