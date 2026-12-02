@@ -9293,9 +9293,14 @@ body:has(.floating-bag-bubble) .footer-artisanal {
   stroke-linejoin: round;
   stroke-width: 1.5;
 }
-.bev-category-tabs-desktop .menu-tab[data-edge-clipped="true"] {
-  visibility: hidden;
+/* Fade chips cut by the rail edge instead of hiding them (hiding left gaps). */
+.bev-category-tabs-desktop-frame .bev-category-tabs-desktop {
+  --fade-l: 0px;
+  --fade-r: 0px;
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
 }
+.bev-category-tabs-desktop-frame[data-scroll-left="true"] .bev-category-tabs-desktop { --fade-l: 24px; }
+.bev-category-tabs-desktop-frame[data-scroll-right="true"] .bev-category-tabs-desktop { --fade-r: 24px; }
 @media (max-width: 600px) {
   .bev-category-tabs-desktop,
   .bev-category-tabs-desktop-frame,
