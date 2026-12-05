@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Only the homepage: the ?page= views all declare canonical https://beandiner.com/. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://beandiner.com/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+</urlset>
