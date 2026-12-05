@@ -21,8 +21,9 @@ export default function OurStoryPage({ menuHref, onPageLink, mapsUrl }: OurStory
       </div>
       <div className="brand-copy reveal">
         <h1 id="our-story-title">
-          More than coffee.
-          <br />Food made with <em>passion.</em>
+          Beyond coffee and food,
+          <br />there&apos;s <em>passion</em>{" "}
+          <span className="our-story-nowrap">in everything we create</span>
         </h1>
         <p>
           Bean Diner is the inspiring collaboration of two former OFWs — a

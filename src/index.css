@@ -9462,6 +9462,10 @@ body:has(.floating-bag-bubble) .footer-artisanal {
 .bev-page-cross h2 em,
 .our-story-page .brand-copy h1 em,
 .our-story-page .brand-signature { color: var(--accent-on-light); }
+/* Our Story heading: long client line, sized to the column with balanced lines. */
+.our-story-page .brand-copy { container-type: inline-size; }
+.our-story-page .brand-copy h1 { font-size: min(8cqi, 48px); letter-spacing: -0.5px; text-wrap: balance; }
+.our-story-page .our-story-nowrap { white-space: nowrap; }
 #drinks-menu,
 #drink-menu-products { scroll-margin-top: var(--header-h, 0px); }
 .signature-menu-section .product-grid {
